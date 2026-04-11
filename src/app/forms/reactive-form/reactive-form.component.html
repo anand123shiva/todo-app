@@ -1,0 +1,72 @@
+<div class="container mt-5">
+    <h3 class="text-center border bg-warning">Reactive form</h3><br>
+ 
+    <form class="row g-3 needs-validation" novalidate [formGroup]="userForm" (ngSubmit)="saveUserForm()">
+          
+        <div class="col-md-4">
+            <label for="validationCustom01" class="form-label">First name</label>
+            <input type="text" class="form-control" formControlName="fName">
+            <div class="text-danger" *ngIf="userForm.get('fName')?.touched && userForm.get('fName')?.invalid">
+               <span *ngIf="userForm.get('fName')?.errors?.['required']">This is required</span>
+               <span *ngIf="userForm.get('fName')?.errors?.['minlength']">Minimum 5 char required</span>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <label for="validationCustom02" class="form-label">Last name</label>
+            <input type="text" class="form-control" formControlName="lName">
+            <div class="text-danger" *ngIf="userForm.get('lName')?.touched">
+                <span *ngIf="userForm.get('lName')?.errors?.['required']">This is required</span>
+                <span *ngIf="userForm.get('lName')?.errors?.['minlength']">Min 3 char needed.</span> 
+            </div>
+        </div>
+        <div class="col-md-4">
+            <label for="validationCustomUsername" class="form-label">Username</label>
+            <div class="input-group has-validation">
+                <span class="input-group-text" id="inputGroupPrepend"> "&#64;"</span>
+                <input type="text" class="form-control" formControlName="userName">                
+            </div>
+        </div>
+        <div class="col-md-6">
+            <label for="validationCustom03" class="form-label">City</label>
+            <input type="text" class="form-control" formControlName="city">           
+        </div>
+        <div class="col-md-3">
+            <label for="validationCustom04" class="form-label">State</label>
+            <select class="form-select" formControlName="state">
+                <option selected disabled value="">Choose...</option>
+                <option value="Varanasi">Varanasi</option>
+                <option value="Bhadohi">Bhadohi</option>
+                <option value="Noida">Noida</option>
+                <option value="Gurugram">Gurugram</option>
+            </select>
+        </div>
+        <div class="col-md-3">
+            <label for="validationCustom05" class="form-label">Zip</label>
+            <input type="text" formControlName="zipCode" class="form-control">           
+        </div>
+        <div class="col-12">
+            <div class="form-check">
+                <input class="form-check-input" formControlName="isAgreeTerms" type="checkbox">
+                <label class="form-check-label" for="invalidCheck">
+                    Agree to terms and conditions
+                </label>
+            </div>
+        </div>
+        <div class="col-12">
+            --{{userForm.valid}}
+            <button class="btn btn-primary" type="submit" [disabled]="!userForm.valid">Save</button>
+        </div>
+    </form>
+</div>
+
+<hr />
+
+<h5>Form Value (JSON)</h5>
+<pre>{{ userForm.value | json }}</pre>
+
+<h5>Form Status</h5>
+<pre>{{ userForm.status }}</pre>
+
+<h5>Form Valid</h5>
+<pre>{{ userForm.valid }}</pre>
+

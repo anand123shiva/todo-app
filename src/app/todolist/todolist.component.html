@@ -1,0 +1,40 @@
+<div class="container">
+  <h1 >To-Do Application</h1>
+  <hr>
+  <form #taskForm="ngForm" (ngSubmit)="OnsubmitTsk(taskForm)">
+  <div class="form-group">
+    <label for="todoTxt">Task</label>
+    <input type="text" class="form-control" id="todoTask" placeholder="Enter task" ngModel name="task" required>
+    <small *ngIf="taskForm.invalid && taskForm.dirty" id="msgID" class="form-text text-danger">Task Required</small>
+  </div>
+  
+ 
+  <button type="submit" [disabled]="taskForm.invalid" id="taskSubBtnId" class="btn btn-primary">Submit</button>
+</form>
+
+<hr>
+
+<table class="table">
+  <thead>
+    <tr>
+      <th scope="col">Task</th>
+      <th scope="col">Completed</th>
+      <th scope="col">Delete</th>
+      <th scope="col">Edit</th>
+      <th scope="col">Save</th>
+    </tr>
+  </thead>
+  <tbody>
+     @for(task of taskArray;track $index){
+    <tr>
+        <td><input type="text" value="{{task.taskName}}" id="taskInabletbl" class="form-control"></td>
+       <td><input type="checkbox" id="chktaskComplete" (change)="taskCompleted($index)"></td>
+      <td><button class="btn btn-danger btn-small" (click)="OnDeleteTask($index)">Delete</button></td>
+      <td><button class="btn btn-primary btn-small" (click)="OnEditTask($index)">Edit</button></td>
+      <td><button class="btn btn-warning btn-small" (click)="OnSaaveTask($index)">Delete</button></td>
+      <br>
+    </tr>
+    }
+  </tbody>
+</table>
+</div>
